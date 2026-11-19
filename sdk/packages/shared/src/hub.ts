@@ -79,6 +79,7 @@ export const HUB_CAPABILITIES: readonly HubCapabilityName[] = [
 	"providers.models.list",
 	"providers.models.recommended",
 	"providers.settings.save",
+	"providers.settings.ensure",
 	"providers.add",
 	"providers.models.update",
 	"client.register",
@@ -660,6 +661,7 @@ export interface HubCommandInputMap {
 	"providers.models.list": { providerId: string; includeCloudModels?: boolean };
 	"providers.models.recommended": Record<string, never>;
 	"providers.settings.save": Omit<SaveProviderSettingsActionRequest, "action">;
+	"providers.settings.ensure": Record<string, never>;
 	"providers.add": Omit<AddProviderActionRequest, "action">;
 	"providers.models.update": HubProviderModelsUpdateInput;
 	"session.search": HubSessionSearchInput;
@@ -712,6 +714,7 @@ export interface HubCommandOutputMap {
 	"providers.models.list": ProviderModelsResponse;
 	"providers.models.recommended": ClineRecommendedModelsData;
 	"providers.settings.save": HubProviderSaveResult;
+	"providers.settings.ensure": { settingsPath: string };
 	"providers.add": HubProviderMutationResult;
 	"providers.models.update": HubProviderMutationResult;
 	"session.search": { hits: HubSessionSearchHit[] };
@@ -740,6 +743,7 @@ export type HubProviderCommandName =
 	| "providers.models.list"
 	| "providers.models.recommended"
 	| "providers.settings.save"
+	| "providers.settings.ensure"
 	| "providers.add"
 	| "providers.models.update";
 

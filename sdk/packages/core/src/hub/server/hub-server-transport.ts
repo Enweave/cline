@@ -1001,6 +1001,7 @@ export class HubServerTransport implements NativeHubTransport {
 			case "providers.models.recommended":
 				return await handleProviderCommand(envelope);
 			case "providers.settings.save":
+			case "providers.settings.ensure":
 			case "providers.add":
 			case "providers.models.update": {
 				const request = handleProviderCommand(envelope);

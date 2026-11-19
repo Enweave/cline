@@ -3865,6 +3865,14 @@ export async function handleCommand(
 		openFileInEditor(path);
 		return path;
 	}
+	if (command === "open_provider_settings_file") {
+
+		const path = (
+			await createHubProvidersApi(await ensureSharedHubClient(ctx)).ensureSettings()
+		).settingsPath;
+		openFileInEditor(path);
+		return path;
+	}
 	if (command === "list_available_editors") {
 		return await listAvailableCodeEditors();
 	}

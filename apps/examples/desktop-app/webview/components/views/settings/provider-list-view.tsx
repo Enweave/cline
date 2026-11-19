@@ -5,7 +5,7 @@ import {
 	ArrowLeft,
 	Brain,
 	ChevronDown,
-	ChevronRight,
+	ChevronRight, Code,
 	Copy,
 	ExternalLink,
 	Eye,
@@ -29,7 +29,7 @@ import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useOAuthUserCode } from "@/hooks/use-oauth-user-code";
-import { openExternalUrl } from "@/lib/desktop-client";
+import {desktopClient, openExternalUrl} from "@/lib/desktop-client";
 import {
 	getProviderAuthKind,
 	isProviderConnected,
@@ -285,6 +285,9 @@ export function ProviderListContent({
 	const [collapsedSections, setCollapsedSections] = useState<Set<string>>(
 		new Set(),
 	);
+	const openProviderSettingsFile = () => {
+		void desktopClient.invoke("open_provider_settings_file");
+	};
 	const toggleSection = (title: string) => {
 		setCollapsedSections((current) => {
 			const next = new Set(current);
@@ -362,14 +365,23 @@ export function ProviderListContent({
 							: `${connectedCount} configured · ${providers.length} available`}
 					</p>
 				</div>
-				<Button
-					className="h-8 shrink-0 rounded-md bg-foreground px-3 text-sm text-background hover:bg-foreground/90 max-[860px]:self-start"
-					onClick={onAddProvider}
-					type="button"
-				>
-					<PlusCircle className="size-4" />
-					Add provider
-				</Button>
+				<div className="flex shrink-0 items-center gap-2 max-[860px]:items-stretch">
+					<Button
+						className="h-8 shrink-0 rounded-md bg-foreground px-3 text-sm text-background hover:bg-foreground/90 max-[860px]:self-start"
+						onClick={openProviderSettingsFile}
+						type="button"
+					>
+						<Code className="size-4" />
+					</Button>
+					<Button
+						className="h-8 shrink-0 rounded-md bg-foreground px-3 text-sm text-background hover:bg-foreground/90 max-[860px]:self-start"
+						onClick={onAddProvider}
+						type="button"
+					>
+						<PlusCircle className="size-4" />
+						Add provider
+					</Button>
+				</div>
 			</div>
 
 			<div

@@ -947,6 +947,14 @@ export function markLocalProviderEnabled(
 	return { providerId: id, enabled: true, settingsPath: manager.getFilePath() };
 }
 
+export function ensureLocalProviderSettings(
+	manager: ProviderSettingsManager,
+): { settingsPath: string } {
+	const state = manager.read();
+	manager.write(state);
+	return { settingsPath: manager.getFilePath() };
+}
+
 export async function listLocalProviders(
 	manager: ProviderSettingsManager,
 	options: ListLocalProvidersOptions = {},

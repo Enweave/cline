@@ -15,6 +15,7 @@ import { clearLegacyProviderCredentials } from "../../../services/providers/lega
 import {
 	addLocalProvider,
 	ensureCustomProvidersLoaded,
+	ensureLocalProviderSettings,
 	getLocalProviderModels,
 	listLocalProviders,
 	saveLocalProviderSettings,
@@ -197,6 +198,10 @@ export async function handleProviderCommand(
 						(previous?.apiKey !== current?.apiKey ||
 							!isDeepStrictEqual(previous?.auth, current?.auth)),
 				});
+			}
+			case "providers.settings.ensure": {
+				z.object({}).strict().parse(payload);
+				return okReply(envelope, ensureLocalProviderSettings(manager));
 			}
 			case "providers.add": {
 				const input = addSchema.parse(payload);

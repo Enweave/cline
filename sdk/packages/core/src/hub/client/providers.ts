@@ -30,6 +30,7 @@ export function createHubProvidersApi(client: Pick<NodeHubClient, "command">) {
 		recommendedModels: () => command("providers.models.recommended", {}),
 		saveSettings: (input: HubCommandInput<"providers.settings.save">) =>
 			command("providers.settings.save", input),
+		ensureSettings: () => command("providers.settings.ensure", {}),
 		add: (input: HubCommandInput<"providers.add">) =>
 			command("providers.add", input),
 		updateModels: (input: HubCommandInput<"providers.models.update">) =>
